@@ -16,7 +16,10 @@ export type SalesReport = z.infer<typeof salesReportSchema>;
 
 export const pnlSchema = z.object({
   gross_sales: n, discounts: n, refunds: n, vat: n, net_sales: n, cogs: n, gross_profit: n, gross_margin: nn,
-  waste: n, shrinkage: n, expenses: z.array(z.object({ category: z.string(), amount: n })), expenses_total: n,
+  waste: n, shrinkage: n,
+  /** Income recorded by hand (app or Telegram): takings outside the POS, and other income. */
+  manual_sales: n.default(0), other_income: n.default(0),
+  expenses: z.array(z.object({ category: z.string(), amount: n })), expenses_total: n,
   net_profit: n, net_margin: nn,
 });
 export type ProfitAndLoss = z.infer<typeof pnlSchema>;

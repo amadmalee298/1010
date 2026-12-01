@@ -17,6 +17,8 @@ export function summaryText(title: string, s: Record<string, unknown>, appOrigin
   return [
     `📊 ${title}`,
     `ยอดขายสุทธิ (ไม่รวม VAT): ${formatTHB(num(s.net_sales))}`,
+    num(s.manual_sales) ? `ยอดขายบันทึกเอง: ${formatTHB(num(s.manual_sales))}` : null,
+    num(s.other_income) ? `รายได้อื่น: ${formatTHB(num(s.other_income))}` : null,
     `ออเดอร์: ${num(s.orders)} บิล${num(s.cancelled) ? ` (ยกเลิก ${num(s.cancelled)})` : ''}`,
     `ต้นทุนขาย: ${formatTHB(num(s.cogs))}`,
     `กำไรขั้นต้น: ${formatTHB(num(s.gross_profit))} (${pct(s.gross_margin)})`,

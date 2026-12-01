@@ -163,7 +163,9 @@ export type AttachmentKind = 'SLIP' | 'EVIDENCE' | 'OTHER';
 export type BillAttachmentRow = { id: Uuid; bill_id: Uuid; kind: AttachmentKind; path: string; drive_url: string | null; uploaded_by: Uuid | null; created_at: Timestamp };
 export type AccountType = 'ASSET' | 'LIABILITY' | 'EQUITY' | 'REVENUE' | 'EXPENSE';
 export type AccountRow = { code: string; name_th: string; name_en: string; account_type: AccountType; is_cash: boolean; cash_flow: 'OPERATING' | 'INVESTING' | 'FINANCING'; sort_order: number };
-export type JournalEntryRow = { id: Uuid; entry_number: string; entry_date: string; memo: string; is_opening: boolean; reverses: Uuid | null; created_by: Uuid | null; created_at: Timestamp };
+export type JournalEntryRow = { id: Uuid; entry_number: string; entry_date: string; memo: string; is_opening: boolean; reverses: Uuid | null; created_by: Uuid | null; created_at: Timestamp; income_kind: IncomeKind | null };
+export type IncomeKind = 'SALES' | 'OTHER';
+export type IncomeRow = { id: Uuid; entry_number: string; entry_date: string; kind: IncomeKind; memo: string; amount: number; account: '1001' | '1010'; voided: boolean; created_at: Timestamp };
 export type JournalLineRow = { id: Uuid; entry_id: Uuid; account_code: string; debit: number; credit: number; note: string | null };
 export type TrialBalanceRow = { account_code: string; name_th: string; name_en: string; account_type: AccountType; debit: number; credit: number; balance: number };
 export type TelegramAccountRow = {
@@ -353,6 +355,9 @@ export interface Database {
       telegram_summary: Fn<{ p_telegram_user_id: number; p_from: string; p_to: string }, Json>;
       telegram_latest_bills: Fn<{ p_telegram_user_id: number; p_limit?: number }, BillSubmissionRow[]>;
       post_journal: Fn<{ p_entry_date: string; p_memo: string; p_lines: Json; p_is_opening?: boolean }, JournalEntryRow>;
+      record_income: Fn<{ p_entry_date: string | null; p_kind: IncomeKind; p_amount: number; p_account: '1001' | '1010'; p_memo: string }, JournalEntryRow>;
+      void_income: Fn<{ p_id: string; p_reason: string }, JournalEntryRow>;
+      list_incomes: Fn<{ p_from: string; p_to: string }, IncomeRow[]>;
       reverse_journal: Fn<{ p_id: string; p_entry_date?: string | null }, JournalEntryRow>;
       save_my_signature: Fn<{ p_image: string | null }, undefined>;
       report_trial_balance: Fn<{ p_as_of: string }, TrialBalanceRow[]>;

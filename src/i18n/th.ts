@@ -15,7 +15,7 @@ export const th = {
   nav: {
     pos: 'ขายหน้าร้าน', orders: 'ออเดอร์', dashboard: 'ภาพรวม', products: 'สินค้า', categories: 'หมวดหมู่',
     ingredients: 'วัตถุดิบ', recipes: 'สูตร', waste: 'ของเสีย', inventory: 'สต็อก', production: 'การผลิต', suppliers: 'ซัพพลายเออร์',
-    purchasing: 'สั่งซื้อ', customers: 'ลูกค้า', promotions: 'โปรโมชั่น', expenses: 'ค่าใช้จ่าย', cash: 'ลิ้นชักเงินสด',
+    purchasing: 'สั่งซื้อ', customers: 'ลูกค้า', promotions: 'โปรโมชั่น', income: 'รายได้', expenses: 'ค่าใช้จ่าย', cash: 'ลิ้นชักเงินสด',
     reports: 'รายงาน', bills: 'บิลรออนุมัติ', accounting: 'บัญชีและงบการเงิน', signature: 'ลายเซ็นของฉัน', telegram: 'เชื่อม Telegram', employees: 'พนักงาน', audit: 'บันทึกการใช้งาน', settings: 'ตั้งค่า', signOut: 'ออกจากระบบ',
     groupSales: 'การขาย', groupStock: 'สต็อกและการผลิต', groupFinance: 'การเงิน', groupAdmin: 'ผู้ดูแล',
   },
@@ -50,6 +50,15 @@ export const th = {
   waste: {
     title: 'ของเสีย / หมดอายุ', description: 'แตะรายการที่เสีย ใส่จำนวน เลือกสาเหตุ แล้วบันทึก', search: 'ค้นหา เช่น คัสตาร์ด นม',
     left: 'เหลือ', history: 'บันทึกล่าสุด', reason: 'สาเหตุ', value: 'มูลค่า (บาท)', empty: 'ยังไม่มีการบันทึกของเสีย', monthTotal: 'ของเสียเดือนนี้',
+  },
+  income: {
+    title: 'รายได้', description: 'ยอดขายที่ไม่ได้ขายผ่านหน้า POS และรายได้อื่น ระบบลงบัญชีและรวมในรายงานกำไรขาดทุนให้',
+    newIncome: 'บันทึกรายได้', kind: 'ประเภท', kindSales: 'ยอดขาย (บันทึกเอง)', kindOther: 'รายได้อื่น',
+    kindSalesHint: 'เช่น ขายนอกระบบ ขายส่ง ออกบูธ หรือยอดวันที่ไม่ได้เปิดหน้า POS', kindOtherHint: 'เช่น ขายของเก่า ค่าบริการ ดอกเบี้ย เงินคืน',
+    amount: 'จำนวนเงิน', receivedAs: 'รับเงินเป็น', cash: 'เงินสด', transfer: 'โอน / พร้อมเพย์',
+    memo: 'รายละเอียด', defaultMemoSales: 'ยอดขายบันทึกเอง', memoOtherHint: 'เช่น ขายกล่องเปล่า',
+    saved: 'บันทึกรายได้แล้ว', void: 'ยกเลิกรายการ', voided: 'ยกเลิกแล้ว', voidHint: 'ระบบจะลงรายการกลับในวันเดียวกัน รายการเดิมยังเห็นอยู่ว่าถูกยกเลิก',
+    empty: 'ยังไม่มีรายได้ที่บันทึกเองในช่วงนี้',
   },
   inventory: {
     title: 'สต็อกคงเหลือ', movements: 'ความเคลื่อนไหว', stockValue: 'มูลค่าสต็อก', lowItems: 'รายการใกล้หมด',
@@ -123,7 +132,7 @@ export const th = {
     expenses: 'ค่าใช้จ่าย', netProfit: 'กำไรสุทธิ', topProducts: 'สินค้าขายดี', lowStock: 'วัตถุดิบใกล้หมด', waste: 'ของเสีย',
     paymentBreakdown: 'ช่องทางชำระเงิน', salesTrend: 'ยอดขายสุทธิ 14 วัน', salesByHour: 'ยอดขายตามชั่วโมง', avgTicket: 'เฉลี่ยต่อบิล',
     grossSales: 'ยอดขายก่อนส่วนลด', discounts: 'ส่วนลด', refunds: 'คืนเงิน', vat: 'ภาษีมูลค่าเพิ่ม', netSales: 'ยอดขายสุทธิ',
-    shrinkage: 'สต็อกขาดจากการนับ', netMargin: 'อัตรากำไรสุทธิ', orders: 'ออเดอร์', quantity: 'จำนวน', share: 'สัดส่วน',
+    manualSales: 'ยอดขายบันทึกเอง', otherIncome: 'รายได้อื่น', shrinkage: 'สต็อกขาดจากการนับ', netMargin: 'อัตรากำไรสุทธิ', orders: 'ออเดอร์', quantity: 'จำนวน', share: 'สัดส่วน',
     day: 'วันที่', hour: 'ชั่วโมง', method: 'ช่องทาง', amount: 'ยอดเงิน', supplier: 'ซัพพลายเออร์', receivedValue: 'มูลค่ารับเข้า',
     runs: 'ครั้ง', yieldRate: 'อัตราผลผลิต', entries: 'รายการ', employee: 'พนักงาน', category: 'หมวด',
     purchased: 'ซื้อเข้า', produced: 'ผลิตได้', sold: 'ขาย', consumed: 'ใช้ผลิต', wasted: 'เสีย', adjusted: 'ปรับยอด', returned: 'รับคืน',

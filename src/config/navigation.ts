@@ -5,7 +5,7 @@ export type NavKey = keyof Dictionary['nav'];
 export type IconName =
   | 'pos' | 'orders' | 'dashboard' | 'products' | 'categories' | 'ingredients' | 'recipes' | 'inventory'
   | 'production' | 'suppliers' | 'purchasing' | 'customers' | 'promotions' | 'expenses' | 'cash' | 'reports'
-  | 'employees' | 'audit' | 'settings' | 'bills' | 'telegram' | 'accounting' | 'signature' | 'waste';
+  | 'employees' | 'audit' | 'settings' | 'bills' | 'telegram' | 'accounting' | 'signature' | 'waste' | 'income';
 
 export interface NavItem { href: string; label: NavKey; icon: IconName; capability: Capability }
 export interface NavGroup { label: NavKey; items: NavItem[] }
@@ -41,6 +41,7 @@ export const NAVIGATION: NavGroup[] = [
     items: [
       { href: '/dashboard', label: 'dashboard', icon: 'dashboard', capability: 'viewReports' },
       { href: '/reports', label: 'reports', icon: 'reports', capability: 'viewReports' },
+      { href: '/income', label: 'income', icon: 'income', capability: 'recordExpense' },
       { href: '/expenses', label: 'expenses', icon: 'expenses', capability: 'recordExpense' },
       { href: '/bills', label: 'bills', icon: 'bills', capability: 'approveBills' },
       { href: '/accounting', label: 'accounting', icon: 'accounting', capability: 'viewReports' },

@@ -24,7 +24,8 @@ export default async function DashboardPage() {
       <PageHeader title={R.dashboard} description={`${formatDate(d.date)} · ${R.definitions}`}
         actions={!d.open_session ? <Badge variant="warning">{R.noSession}</Badge> : undefined} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
-        <StatCard label={R.todaySales} value={formatTHB(p.net_sales)} className="col-span-2" />
+        <StatCard label={R.todaySales} value={formatTHB(p.net_sales + p.manual_sales)} className="col-span-2"
+          hint={p.manual_sales || p.other_income ? [p.manual_sales ? `${R.manualSales} ฿${formatAmount(p.manual_sales)}` : null, p.other_income ? `${R.otherIncome} ฿${formatAmount(p.other_income)}` : null].filter(Boolean).join(' · ') : undefined} />
         <StatCard label={R.todayOrders} value={d.orders} hint={`${R.avgTicket} ฿${formatAmount(d.avg_ticket)}`} />
         <StatCard label={R.cogs} value={formatAmount(p.cogs)} />
         <StatCard label={R.grossProfit} value={formatAmount(p.gross_profit)} hint={p.gross_margin === null ? undefined : `${R.grossMargin} ${formatPercent(p.gross_margin)}`} />
