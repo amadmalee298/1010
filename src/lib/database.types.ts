@@ -355,6 +355,7 @@ export interface Database {
       telegram_summary: Fn<{ p_telegram_user_id: number; p_from: string; p_to: string }, Json>;
       telegram_latest_bills: Fn<{ p_telegram_user_id: number; p_limit?: number }, BillSubmissionRow[]>;
       post_journal: Fn<{ p_entry_date: string; p_memo: string; p_lines: Json; p_is_opening?: boolean }, JournalEntryRow>;
+      report_calendar: Fn<{ p_from: string; p_to: string }, Json>;
       record_income: Fn<{ p_entry_date: string | null; p_kind: IncomeKind; p_amount: number; p_account: '1001' | '1010'; p_memo: string }, JournalEntryRow>;
       void_income: Fn<{ p_id: string; p_reason: string }, JournalEntryRow>;
       list_incomes: Fn<{ p_from: string; p_to: string }, IncomeRow[]>;

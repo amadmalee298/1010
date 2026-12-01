@@ -1,13 +1,17 @@
 import 'server-only';
 import type { SupabaseServerClient } from '@/lib/supabase/server';
-import { dashboardSchema, pnlSchema, salesReportSchema, type Dashboard, type ProfitAndLoss, type SalesReport } from '@/domain/schemas/reports';
+import { calendarSchema, dashboardSchema, pnlSchema, salesReportSchema, type Dashboard, type ProfitAndLoss, type SalesReport } from '@/domain/schemas/reports';
 import { unwrap } from '../db';
+import type { CalendarDay } from '@/domain/calendar';
 
 type Range = { from: string; to: string };
 const args = (r: Range) => ({ p_from: r.from, p_to: r.to });
 
 export async function dashboard(db: SupabaseServerClient, date?: string): Promise<Dashboard> {
   return dashboardSchema.parse(unwrap(await db.rpc('dashboard', { p_date: date ?? null })));
+}
+export async function calendar(db: SupabaseServerClient, r: Range): Promise<CalendarDay[]> {
+  return calendarSchema.parse(unwrap(await db.rpc('report_calendar', args(r))));
 }
 export async function salesReport(db: SupabaseServerClient, r: Range): Promise<SalesReport> {
   return salesReportSchema.parse(unwrap(await db.rpc('report_sales', args(r))));

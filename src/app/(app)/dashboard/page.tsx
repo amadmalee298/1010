@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { requireEmployee } from '@/server/auth';
-import { dashboard } from '@/server/repositories/reports';
+import { calendar, dashboard, profitAndLoss } from '@/server/repositories/reports';
+import { CalendarView } from '@/components/reports/calendar-view';
+import { isMonth, monthRange } from '@/domain/calendar';
+import { cn } from '@/lib/utils';
 import { getT } from '@/i18n/server';
 import { PageHeader, StatCard } from '@/components/ui/misc';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,13 +12,40 @@ import { Badge } from '@/components/ui/badge';
 import { ColumnChart, RankedBars } from '@/components/reports/charts';
 import { MANAGEMENT } from '@/domain/permissions';
 import { formatAmount, formatPercent, formatQty, formatTHB } from '@/domain/money';
-import { formatDate } from '@/domain/datetime';
+import { bangkokDate, formatDate } from '@/domain/datetime';
 
 export const dynamic = 'force-dynamic';
 
-export default async function DashboardPage() {
+function ViewTabs({ view, labels }: { view: 'today' | 'calendar'; labels: { today: string; calendar: string } }) {
+  return (
+    <div className="grid w-full max-w-xs grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+      {(['today', 'calendar'] as const).map((v) => (
+        <Link key={v} href={v === 'today' ? '/dashboard' : '/dashboard?view=calendar'} aria-current={view === v ? 'page' : undefined}
+          className={cn('rounded-lg px-3 py-2 text-center text-sm font-medium', view === v ? 'bg-card shadow-sm' : 'text-muted-foreground')}>
+          {labels[v]}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ view?: string; month?: string }> }) {
   await requireEmployee(MANAGEMENT);
+  const sp = await searchParams;
   const [t, db] = await Promise.all([getT(), createSupabaseServerClient()]);
+  if (sp.view === 'calendar') {
+    const today = bangkokDate();
+    const month = isMonth(sp.month) ? sp.month : today.slice(0, 7);
+    const range = monthRange(month);
+    const [days, pnl] = await Promise.all([calendar(db, range), profitAndLoss(db, range)]);
+    return (
+      <div className="grid gap-4 p-4 lg:p-6">
+        <PageHeader title={t.calendar.title} />
+        <ViewTabs view="calendar" labels={t.calendar} />
+        <div className="max-w-2xl"><CalendarView month={month} today={today} days={days} pnl={pnl} /></div>
+      </div>
+    );
+  }
   const d = await dashboard(db);
   const p = d.pnl;
   const R = t.reports;
@@ -23,6 +53,7 @@ export default async function DashboardPage() {
     <div className="grid gap-5 p-4 lg:p-6">
       <PageHeader title={R.dashboard} description={`${formatDate(d.date)} · ${R.definitions}`}
         actions={!d.open_session ? <Badge variant="warning">{R.noSession}</Badge> : undefined} />
+      <ViewTabs view="today" labels={t.calendar} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
         <StatCard label={R.todaySales} value={formatTHB(p.net_sales + p.manual_sales)} className="col-span-2"
           hint={p.manual_sales || p.other_income ? [p.manual_sales ? `${R.manualSales} ฿${formatAmount(p.manual_sales)}` : null, p.other_income ? `${R.otherIncome} ฿${formatAmount(p.other_income)}` : null].filter(Boolean).join(' · ') : undefined} />
