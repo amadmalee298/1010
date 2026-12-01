@@ -58,6 +58,17 @@ export const en: Dictionary = {
     saved: 'Income recorded', void: 'Void', voided: 'Voided', voidHint: 'A reversing entry is posted on the same date; the original stays visible as voided',
     empty: 'No hand-recorded income in this period',
   },
+  calendar: {
+    title: 'Business overview', today: 'Today', calendar: 'Calendar', prev: 'Previous month', next: 'Next month', metric: 'Show',
+    metrics: { sales: 'Sales', profit: 'Net profit', orders: 'Bills', costPct: 'Cost %' },
+    bills: 'bills', closed: 'Closed', noSales: 'No sales', low: 'Low', high: 'High', bestDay: 'Best day',
+    monthSummary: 'Summary', openDays: '{n} trading days', sales: 'Sales', cogs: 'Ingredient cost (by recipe)', grossProfit: 'Gross profit',
+    expenses: 'Expenses', waste: 'Waste / shrinkage', netProfit: 'Net profit',
+    missingWarning: '{n} days have no sales but the drawer was opened, stock bought or expenses paid (forgot to record sales?); profit may be understated',
+    closedDay: 'Closed, no sales', missingDay: 'No sales but other activity (forgot to record?)', avg: 'avg',
+    dayExpenses: 'Expenses today', byHour: 'Sales by hour', topProducts: 'Best sellers', viewBills: 'View all {n} bills',
+    expenseItems: '{n} expenses', closedAt: 'Drawer closed',
+  },
   inventory: {
     title: 'Stock on hand', movements: 'Movements', stockValue: 'Stock value', lowItems: 'Low stock items',
     direction: 'Add or remove', add: 'Add (+)', remove: 'Remove (−)', addQty: 'Quantity to add', removeQty: 'Quantity to remove', amountPositive: 'Quantity must be more than 0', cost: 'Set qty & price', onHand: 'Quantity on hand', packPrice: 'Bought for (THB)', packSize: 'Quantity bought', unitCostResult: 'Cost per unit', costNoteHint: 'e.g. opening stock, price fix', pricePositive: 'Enter the price and the quantity bought', all: 'All', adjust: 'Adjust', count: 'Stock count', waste: 'Waste', delta: 'Quantity change (+/-)', unitCostIn: 'Unit cost (inbound)',

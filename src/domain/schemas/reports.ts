@@ -45,3 +45,8 @@ export const reportRangeSchema = z.object({
   from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 }).refine((r) => r.from <= r.to, 'from must be before to');
+
+export const calendarSchema = z.array(z.object({
+  day: z.string(), orders: n, net_sales: n, cogs: n, manual_sales: n, other_income: n, expenses: n, expense_count: n,
+  waste: n, purchases: n, drawer_opened: z.boolean(), closed_at: z.string().nullable(),
+}));
