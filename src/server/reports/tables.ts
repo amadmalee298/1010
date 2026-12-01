@@ -91,7 +91,7 @@ export async function buildReport(db: SupabaseServerClient, type: ReportType, ra
       const p = await r.profitAndLoss(db, range);
       const rows: CsvValue[][] = [
         [R.grossSales, p.gross_sales], [R.discounts, -p.discounts], [R.refunds, -p.refunds], [R.vat, -p.vat],
-        [R.netSales, p.net_sales], [R.cogs, -p.cogs], [R.grossProfit, p.gross_profit], [R.waste, -p.waste], [R.shrinkage, -p.shrinkage],
+        [R.netSales, p.net_sales], [R.manualSales, p.manual_sales], [R.otherIncome, p.other_income], [R.cogs, -p.cogs], [R.grossProfit, p.gross_profit], [R.waste, -p.waste], [R.shrinkage, -p.shrinkage],
         ...p.expenses.map((e): CsvValue[] => [`${R.expenses}: ${e.category}`, -e.amount]),
         [R.netProfit, p.net_profit],
       ];

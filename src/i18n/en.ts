@@ -13,7 +13,7 @@ export const en: Dictionary = {
   nav: {
     pos: 'POS', orders: 'Orders', dashboard: 'Dashboard', products: 'Products', categories: 'Categories',
     ingredients: 'Ingredients', recipes: 'Recipes', waste: 'Waste', inventory: 'Inventory', production: 'Production', suppliers: 'Suppliers',
-    purchasing: 'Purchasing', customers: 'Customers', promotions: 'Promotions', expenses: 'Expenses', cash: 'Cash drawer',
+    purchasing: 'Purchasing', customers: 'Customers', promotions: 'Promotions', income: 'Income', expenses: 'Expenses', cash: 'Cash drawer',
     reports: 'Reports', bills: 'Bill inbox', accounting: 'Accounting', signature: 'My signature', telegram: 'Link Telegram', employees: 'Employees', audit: 'Audit log', settings: 'Settings', signOut: 'Sign out',
     groupSales: 'Sales', groupStock: 'Stock & production', groupFinance: 'Finance', groupAdmin: 'Admin',
   },
@@ -48,6 +48,15 @@ export const en: Dictionary = {
   waste: {
     title: 'Waste / expired', description: 'Tap an item, enter the quantity, pick a reason and save', search: 'Search, e.g. custard, milk',
     left: 'Left', history: 'Recent entries', reason: 'Reason', value: 'Value (THB)', empty: 'No waste recorded yet', monthTotal: 'Waste this month',
+  },
+  income: {
+    title: 'Income', description: 'Sales not rung up on the POS and other income; posted to the ledger and included in the P&L',
+    newIncome: 'Record income', kind: 'Type', kindSales: 'Sales (recorded by hand)', kindOther: 'Other income',
+    kindSalesHint: 'e.g. sales outside the POS, wholesale, a market stall', kindOtherHint: 'e.g. selling scrap, service fees, interest, refunds received',
+    amount: 'Amount', receivedAs: 'Received as', cash: 'Cash', transfer: 'Transfer / PromptPay',
+    memo: 'Description', defaultMemoSales: 'Sales recorded by hand', memoOtherHint: 'e.g. sold empty boxes',
+    saved: 'Income recorded', void: 'Void', voided: 'Voided', voidHint: 'A reversing entry is posted on the same date; the original stays visible as voided',
+    empty: 'No hand-recorded income in this period',
   },
   inventory: {
     title: 'Stock on hand', movements: 'Movements', stockValue: 'Stock value', lowItems: 'Low stock items',
@@ -121,7 +130,7 @@ export const en: Dictionary = {
     expenses: 'Expenses', netProfit: 'Net profit', topProducts: 'Top products', lowStock: 'Low stock', waste: 'Waste',
     paymentBreakdown: 'Payment methods', salesTrend: 'Net sales, last 14 days', salesByHour: 'Sales by hour', avgTicket: 'Average ticket',
     grossSales: 'Gross sales', discounts: 'Discounts', refunds: 'Refunds', vat: 'VAT', netSales: 'Net sales',
-    shrinkage: 'Stock count shrinkage', netMargin: 'Net margin', orders: 'Orders', quantity: 'Qty', share: 'Share',
+    manualSales: 'Sales recorded by hand', otherIncome: 'Other income', shrinkage: 'Stock count shrinkage', netMargin: 'Net margin', orders: 'Orders', quantity: 'Qty', share: 'Share',
     day: 'Date', hour: 'Hour', method: 'Method', amount: 'Amount', supplier: 'Supplier', receivedValue: 'Received value',
     runs: 'Runs', yieldRate: 'Yield', entries: 'Entries', employee: 'Employee', category: 'Category',
     purchased: 'Purchased', produced: 'Produced', sold: 'Sold', consumed: 'Used in production', wasted: 'Wasted', adjusted: 'Adjusted', returned: 'Returned',
