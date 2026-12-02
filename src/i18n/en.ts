@@ -51,7 +51,7 @@ export const en: Dictionary = {
   },
   income: {
     title: 'Income', description: 'Sales not rung up on the POS and other income; posted to the ledger and included in the P&L',
-    total: 'Total income', posSales: 'POS sales', pos: 'POS', daily: 'Daily sales', noDaily: 'No sales in this period', manualList: 'Recorded by hand', newIncome: 'Record income', kind: 'Type', kindSales: 'Sales (recorded by hand)', kindOther: 'Other income',
+    total: 'Total income', posSales: 'POS sales', pos: 'POS', daily: 'Daily sales', noDaily: 'No sales in this period', manualList: 'Recorded by hand', manualAndOther: 'By hand + other', views: { total: 'All', pos: 'POS', manual: 'By hand', other: 'Other' }, monthSummary: 'Income', perDay: 'avg/day', items: 'entries', missingWarning: '{n} days without sales ({days}); tap a day to record it', dayTotal: 'Income this day', kindSalesShort: 'Sales', recordForDay: 'Record income for this day', viewBills: 'View {n} bills', viewProfit: 'Profit this day', newIncome: 'Record income', kind: 'Type', kindSales: 'Sales (recorded by hand)', kindOther: 'Other income',
     kindSalesHint: 'e.g. sales outside the POS, wholesale, a market stall', kindOtherHint: 'e.g. selling scrap, service fees, interest, refunds received',
     amount: 'Amount', receivedAs: 'Received as', cash: 'Cash', transfer: 'Transfer / PromptPay',
     memo: 'Description', defaultMemoSales: 'Sales recorded by hand', memoOtherHint: 'e.g. sold empty boxes',

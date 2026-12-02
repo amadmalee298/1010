@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ChevronLeft, ChevronRight, ReceiptText, Trophy, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -44,7 +44,7 @@ function Line({ label, value, hint, tone, strong }: { label: string; value: stri
  * days grey and days that look forgotten (drawer opened or stock bought, no sales) flagged. Tap a day
  * for its P&L, sales by hour and best sellers; under the grid, the month's P&L.
  */
-export function CalendarView({ month, today, days, pnl }: { month: string; today: string; days: CalendarDay[]; pnl: ProfitAndLoss }) {
+export function CalendarView({ month, today, days, pnl, initialDay }: { month: string; today: string; days: CalendarDay[]; pnl: ProfitAndLoss; initialDay?: string }) {
   const { t, locale } = useI18n();
   const C = t.calendar;
   const [metric, setMetric] = useState<CalendarMetric>('sales');
@@ -70,6 +70,13 @@ export function CalendarView({ month, today, days, pnl }: { month: string; today
     const res = await load.run({ date: d.day });
     if (res) setDetail(res);
   }
+
+  // Opened from another page for one day (e.g. "ดูกำไรวันนี้" on the income page).
+  useEffect(() => {
+    const d = initialDay ? days.find((x) => x.day === initialDay) : undefined;
+    if (d) void openDay(d);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialDay]);
 
   const monthTitle = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
   const weekdays = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(locale, { weekday: 'narrow', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 10, 1 + i))));
