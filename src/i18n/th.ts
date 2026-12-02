@@ -53,7 +53,7 @@ export const th = {
   },
   income: {
     title: 'รายได้', description: 'ยอดขายที่ไม่ได้ขายผ่านหน้า POS และรายได้อื่น ระบบลงบัญชีและรวมในรายงานกำไรขาดทุนให้',
-    total: 'รายได้รวม', posSales: 'ยอดขายหน้าร้าน (POS)', pos: 'หน้าร้าน', daily: 'ยอดขายรายวัน', noDaily: 'ยังไม่มียอดขายในช่วงนี้', manualList: 'รายการที่บันทึกเอง', newIncome: 'บันทึกรายได้', kind: 'ประเภท', kindSales: 'ยอดขาย (บันทึกเอง)', kindOther: 'รายได้อื่น',
+    total: 'รายได้รวม', posSales: 'ยอดขายหน้าร้าน (POS)', pos: 'หน้าร้าน', daily: 'ยอดขายรายวัน', noDaily: 'ยังไม่มียอดขายในช่วงนี้', manualList: 'รายการที่บันทึกเอง', manualAndOther: 'บันทึกเอง + อื่น', views: { total: 'รวม', pos: 'หน้าร้าน', manual: 'บันทึกเอง', other: 'รายได้อื่น' }, monthSummary: 'สรุปรายได้', perDay: 'เฉลี่ย/วัน', items: 'รายการ', missingWarning: '{n} วันไม่มียอดขาย (วันที่ {days}) แตะวันนั้นเพื่อบันทึกย้อนหลัง', dayTotal: 'รายได้วันนี้', kindSalesShort: 'ยอดขาย', recordForDay: 'บันทึกรายได้วันนี้', viewBills: 'ดูบิล {n} ใบ', viewProfit: 'ดูกำไรวันนี้', newIncome: 'บันทึกรายได้', kind: 'ประเภท', kindSales: 'ยอดขาย (บันทึกเอง)', kindOther: 'รายได้อื่น',
     kindSalesHint: 'เช่น ขายนอกระบบ ขายส่ง ออกบูธ หรือยอดวันที่ไม่ได้เปิดหน้า POS', kindOtherHint: 'เช่น ขายของเก่า ค่าบริการ ดอกเบี้ย เงินคืน',
     amount: 'จำนวนเงิน', receivedAs: 'รับเงินเป็น', cash: 'เงินสด', transfer: 'โอน / พร้อมเพย์',
     memo: 'รายละเอียด', defaultMemoSales: 'ยอดขายบันทึกเอง', memoOtherHint: 'เช่น ขายกล่องเปล่า',

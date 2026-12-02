@@ -29,7 +29,7 @@ function ViewTabs({ view, labels }: { view: 'today' | 'calendar'; labels: { toda
   );
 }
 
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ view?: string; month?: string }> }) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ view?: string; month?: string; day?: string }> }) {
   await requireEmployee(MANAGEMENT);
   const sp = await searchParams;
   const [t, db] = await Promise.all([getT(), createSupabaseServerClient()]);
@@ -42,7 +42,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <div className="grid gap-4 p-4 lg:p-6">
         <PageHeader title={t.calendar.title} />
         <ViewTabs view="calendar" labels={t.calendar} />
-        <div className="max-w-2xl"><CalendarView month={month} today={today} days={days} pnl={pnl} /></div>
+        <div className="max-w-2xl"><CalendarView month={month} today={today} days={days} pnl={pnl} initialDay={sp.day} /></div>
       </div>
     );
   }
